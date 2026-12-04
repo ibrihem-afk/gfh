@@ -1,137 +1,184 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOYOTA CROWN LOGIN</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOYOTA CROWN</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    min-height: 100vh;
-    background: #050607;
-    color: white;
-    overflow: hidden;
-}
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
 
-/* صورة السيارة تغطي كامل الشاشة */
-.car {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: -1;
-}
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-/* مربع تسجيل الدخول في المنتصف */
-.login {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 380px;
-    max-width: 92vw;
-    padding: 32px 28px;
-    text-align: center;
-    background: rgba(7, 13, 18, 0.58);
-    border: 1px solid #e8cc99;
-    border-radius: 13px;
-    backdrop-filter: blur(4px);
-}
+            background-image: url("car.jpeg");
+            background-size: 100% 100%;
 
-h1 {
-    color: #f2d39b;
-    font-size: 25px;
-    margin-bottom: 7px;
-}
+            font-family: Tahoma, Arial, sans-serif;
+        }
 
-.subtitle {
-    font-size: 13px;
-    margin-bottom: 16px;
-}
+        /* صندوق تسجيل الدخول */
+        .login-card {
+            width: 300px;
+            padding: 23px 20px 20px;
 
-label {
-    display: block;
-    text-align: right;
-    font-size: 14px;
-    margin: 14px 0 7px;
-}
+            color: #fff;
+            text-align: center;
 
-input {
-    width: 100%;
-    padding: 12px 14px;
-    font-size: 15px;
-    border-radius: 6px;
-    border: 1px solid white;
-    background: rgba(255, 255, 255, 0.18);
-    color: white;
-    outline: none;
-}
+            background: rgba(12, 18, 22, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 9px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(5px);
+        }
 
-input::placeholder {
-    color: #eee;
-}
+        /* العنوان */
+        .login-card h1 {
+            margin: 0 0 7px;
+            color: #e8c477;
+            font-size: 20px;
+            font-weight: bold;
+            direction: ltr;
+        }
 
-button {
-    width: 100%;
-    margin-top: 18px;
-    padding: 13px;
-    font-size: 15px;
-    border: none;
-    border-radius: 6px;
-    background: #d8b777;
-    color: black;
-    font-weight: bold;
-    cursor: pointer;
-}
+        /* النص الترحيبي */
+        .welcome {
+            margin: 0 0 17px;
+            color: #e1e1e1;
+            font-size: 10px;
+        }
 
-.footer {
-    margin-top: 14px;
-    color: #f0d6a8;
-    font-size: 11px;
-}
+        /* النموذج */
+        form {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
 
+        /* العناوين */
+        label {
+            margin: 0 2px 5px;
+            color: #f0f0f0;
+            font-size: 10px;
+        }
 
+        /* حقول الإدخال */
+        input {
+            width: 100%;
+            height: 35px;
+            margin-bottom: 13px;
+            padding: 0 11px;
 
-</style>
+            color: white;
+            font-family: inherit;
+            font-size: 11px;
+            text-align: right;
+
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #e1e1e1;
+        }
+
+        input:focus {
+            border-color: #e8c477;
+        }
+
+        /* زر تسجيل الدخول */
+        button {
+            height: 35px;
+            margin-top: 1px;
+
+            color: #171717;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: bold;
+
+            background: #e8c477;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f0d394;
+        }
+
+        /* العبارة أسفل الزر */
+        .tagline {
+            margin: 13px 0 0;
+            color: #e5d5b2;
+            font-family: Georgia, serif;
+            font-size: 9px;
+            direction: ltr;
+        }
+
+        /* الشاشات الصغيرة */
+        @media (max-width: 480px) {
+            body {
+                padding: 18px;
+                background-position: center;
+            }
+
+            .login-card {
+                width: min(300px, 100%);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<img class="car" src="car.jpeg" alt="Toyota Crown">
+    <main class="login-card">
 
+        <h1>TOYOTA CROWN</h1>
 
-<section class="login">
+        <p class="welcome">
+            مرحباً بك، يرجى تسجيل الدخول للمتابعة
+        </p>
 
-<h1>TOYOTA CROWN</h1>
+        <form>
 
-<p class="subtitle">مرحباً بك، سجل الدخول للمتابعة</p>
+            <label for="username">اسم المستخدم</label>
+            <input
+                id="username"
+                type="text"
+                placeholder="أدخل اسم المستخدم"
+            >
 
-<form onsubmit="event.preventDefault(); alert('تم تسجيل الدخول بنجاح');">
+            <label for="password">كلمة المرور</label>
+            <input
+                id="password"
+                type="password"
+                placeholder="أدخل كلمة المرور"
+            >
 
-<label>اسم المستخدم</label>
-<input type="text" placeholder="أدخل اسم المستخدم" required>
+            <button type="submit">
+                تسجيل الدخول
+            </button>
 
-<label>كلمة المرور</label>
-<input type="password" placeholder="أدخل كلمة المرور" required>
+        </form>
 
-<button type="submit">تسجيل الدخول</button>
+        <p class="tagline">
+            ELEGANCE • POWER • COMFORT
+        </p>
 
-</form>
-
-<div class="footer">
-ELEGANCE • POWER • COMFORT
-</div>
-
-</section>
+    </main>
 
 </body>
 </html>
