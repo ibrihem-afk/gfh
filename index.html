@@ -398,10 +398,13 @@
             border-color: #d5ad61;
         }
 
-        /* صفحة تسجيل الدخول */
-        .login-wrap {
-            min-height: 80vh;
-            background: linear-gradient(120deg, #101114, #29251e);
+        /* صفحة تسجيل الدخول بخلفية car.jpg */
+        .login-page {
+            min-height: 82vh;
+            background-image: linear-gradient(rgba(16, 17, 20, 0.78), rgba(41, 37, 30, 0.85)), url("car.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .login-container {
@@ -416,7 +419,7 @@
             width: 100%;
             max-width: 420px;
             padding: 35px;
-            background-color: #1c1e23;
+            background-color: rgba(28, 30, 35, 0.92);
             border: 1px solid #d5ad61;
             border-radius: 12px;
             text-align: center;
@@ -542,7 +545,7 @@
         </div>
 
         <div class="hero-image">
-            <img class="img-landcruiser" src="Images/landcruiser.jpg" alt="سيارة المعرض">
+            <img class="img-landcruiser" src="landcruiser.jpg" alt="سيارة المعرض">
         </div>
     </section>
 
@@ -753,7 +756,7 @@
 </div>
 
 <!-- صفحة تسجيل الدخول -->
-<div id="page-login" class="page login-wrap">
+<div id="page-login" class="page login-page">
     <div class="login-container">
         <div class="login-box">
             <h1>مرحباً بك</h1>
@@ -781,11 +784,11 @@
 
 <script>
     let currentCarKey = "landcruiser";
+    let loginBgSrc = "car.jpg";
 
     const carsData = {
         landcruiser: {
-            file: "landcruiser.jpg",
-            src: "Images/landcruiser.jpg",
+            src: "landcruiser.jpg",
             title: "تويوتا لاندكروزر",
             brand: "تويوتا",
             type: "دفع رباعي SUV",
@@ -795,8 +798,7 @@
             price: "حسب الطلب"
         },
         lexus: {
-            file: "lexus.jpg",
-            src: "Images/lexus.jpg",
+            src: "lexus.jpg",
             title: "لكزس",
             brand: "لكزس",
             type: "فاخرة",
@@ -806,8 +808,7 @@
             price: "حسب الطلب"
         },
         malika: {
-            file: "malika.jpg",
-            src: "Images/malika.jpg",
+            src: "malika.jpg",
             title: "ملكة",
             brand: "النخبة",
             type: "عصرية",
@@ -826,6 +827,8 @@
             });
         });
         document.getElementById("detail-img").src = carsData[currentCarKey].src;
+        document.getElementById("page-login").style.backgroundImage =
+            `linear-gradient(rgba(16, 17, 20, 0.78), rgba(41, 37, 30, 0.85)), url("${loginBgSrc}")`;
     }
 
     function loadLocalImages(event) {
@@ -840,6 +843,8 @@
                 carsData.lexus.src = blobUrl;
             } else if (name.includes("malika")) {
                 carsData.malika.src = blobUrl;
+            } else if (name === "car.jpg" || name.startsWith("car.")) {
+                loginBgSrc = blobUrl;
             }
         });
         applyCarImages();
