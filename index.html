@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معرض السيارات الفاخرة</title>
+    <title>معرض النخبة للسيارات</title>
     <style>
+        /* إعدادات عامة */
         * {
             margin: 0;
             padding: 0;
@@ -12,288 +13,883 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #111;
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #101114;
             color: white;
-            line-height: 1.7;
+            direction: rtl;
+            line-height: 1.8;
         }
 
-        header {
-            background-color: #000;
-            text-align: center;
-            padding: 30px;
-            border-bottom: 2px solid #c9a227;
+        a {
+            text-decoration: none;
         }
 
-        header h1 {
-            color: #d4af37;
-            font-size: 32px;
+        .page {
+            display: none;
         }
 
-        header p {
-            color: #ddd;
+        .page.active {
+            display: block;
+        }
+
+        /* الشريط العلوي */
+        .topbar {
+            background-color: #191a1e;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #444;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #d5ad61;
         }
 
         nav {
-            background-color: #1b1b1b;
-            text-align: center;
-            padding: 15px;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
         }
 
         nav a {
-            color: #d4af37;
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 17px;
-        }
-
-        nav a:hover {
             color: white;
+            font-size: 14px;
+            transition: 0.3s;
+            cursor: pointer;
         }
 
-        .welcome {
+        nav a:hover,
+        nav a.active {
+            color: #d5ad61;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pick-btn {
+            background-color: #262930;
+            color: #f0d49b;
+            border: 1px solid #555;
+            padding: 7px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: Tahoma, Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .pick-btn:hover {
+            border-color: #d5ad61;
+            color: #d5ad61;
+        }
+
+        .login-link {
+            color: #d5ad61;
+            border: 1px solid #d5ad61;
+            padding: 7px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .login-link:hover {
+            background-color: #d5ad61;
+            color: #111;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-block;
+            background-color: #d5ad61;
+            color: #111;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #f0d49b;
+            transform: translateY(-3px);
+        }
+
+        /* الصفحة الرئيسية */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            padding: 65px 8%;
+            background: linear-gradient(120deg, #101114, #29251e);
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-text h4 {
+            color: #d5ad61;
+        }
+
+        .hero-text h1 {
+            font-size: 43px;
+            margin: 15px 0;
+        }
+
+        .hero-text h1 span {
+            color: #d5ad61;
+        }
+
+        .hero-text p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .hero-image {
+            width: 50%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #1c1e23;
+        }
+
+        /* الأقسام */
+        .section {
+            padding: 60px 8%;
+        }
+
+        .section-title {
             text-align: center;
-            padding: 55px 20px;
-            background: linear-gradient(#222, #111);
+            margin-bottom: 35px;
         }
 
-        .welcome h2 {
-            color: #d4af37;
+        .section-title h1,
+        .section-title h2 {
+            color: #d5ad61;
             font-size: 30px;
         }
 
-        .cars {
-            padding: 35px 20px;
-            text-align: center;
+        .section-title p {
+            color: #aaa;
         }
 
-        .cars h2,
-        .about h2 {
-            color: #d4af37;
-            margin-bottom: 20px;
-        }
-
-        #search {
-            width: 80%;
-            max-width: 400px;
-            padding: 12px;
-            margin: 15px;
-            border: 1px solid #d4af37;
-            border-radius: 6px;
-            font-size: 16px;
-        }
-
-        .car-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
+        /* بطاقات السيارات */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
             gap: 25px;
-            margin-top: 25px;
         }
 
         .car-card {
-            background-color: #202020;
-            border: 1px solid #a88b2a;
+            background-color: #1c1e23;
+            border: 1px solid #393939;
             border-radius: 10px;
-            width: 300px;
-            padding: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 22px;
             transition: 0.3s;
         }
 
         .car-card:hover {
             transform: translateY(-7px);
-            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.25);
+            border-color: #d5ad61;
         }
 
         .car-card img {
             width: 100%;
-            height: 190px;
+            height: 210px;
             object-fit: cover;
-            border-radius: 7px;
+            background-color: #14161a;
         }
 
         .car-card h3 {
-            color: #d4af37;
-            margin: 12px 0;
+            color: #d5ad61;
+            margin: 12px;
         }
 
         .car-card p {
-            color: #ddd;
-            margin: 5px 0;
+            color: #aaa;
+            font-size: 14px;
+            padding: 0 10px;
         }
 
-        button {
-            background-color: #d4af37;
-            color: #111;
-            border: none;
-            padding: 10px 20px;
-            margin-top: 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
+        .price {
+            color: #d5ad61 !important;
+            margin-top: 10px;
         }
 
-        button:hover {
-            background-color: white;
-        }
-
-        .about {
+        /* القسم السفلي */
+        .callout {
+            background-color: #1c1e23;
+            padding: 45px 15px;
             text-align: center;
-            padding: 35px 20px;
-            background-color: #1b1b1b;
         }
 
-        .about p {
-            max-width: 650px;
-            margin: auto;
+        .callout h2 {
+            color: #d5ad61;
         }
 
-        footer {
-            background-color: #000;
-            text-align: center;
+        .callout p {
+            color: #aaa;
+        }
+
+        /* تفاصيل السيارة */
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .details > img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #1c1e23;
+        }
+
+        .details-info {
+            background-color: #1c1e23;
             padding: 25px;
-            border-top: 2px solid #c9a227;
+            border-radius: 10px;
         }
 
-        footer h3 {
-            color: #d4af37;
+        .details-info h2 {
+            color: #d5ad61;
+            margin-bottom: 15px;
+        }
+
+        .spec {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #444;
+            font-size: 14px;
+        }
+
+        .spec span {
+            color: #aaa;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #d5ad61;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        /* صفحة من نحن */
+        .about-section {
+            padding: 75px 10%;
+            text-align: center;
+            background: linear-gradient(120deg, #101114, #29251e);
+        }
+
+        .about-section h1 {
+            color: #d5ad61;
+            font-size: 38px;
+        }
+
+        .about-section h2 {
+            margin: 15px 0;
+        }
+
+        .about-section p {
+            color: #bbb;
+            max-width: 750px;
+            margin: 15px auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            background-color: #1c1e23;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #444;
+            border-radius: 8px;
+        }
+
+        .feature h3 {
+            color: #d5ad61;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #aaa;
+        }
+
+        /* صفحة التواصل */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-info,
+        .contact-form {
+            background-color: #1c1e23;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            color: #d5ad61;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            color: #ccc;
+        }
+
+        /* حقول الإدخال */
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #101114;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 5px;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #d5ad61;
+        }
+
+        /* صفحة تسجيل الدخول */
+        .login-wrap {
+            min-height: 80vh;
+            background: linear-gradient(120deg, #101114, #29251e);
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 78vh;
+            padding: 25px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background-color: #1c1e23;
+            border: 1px solid #d5ad61;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            color: #d5ad61;
+        }
+
+        .login-box > p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .login-box .btn {
+            width: 100%;
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        .notice-msg {
+            margin-top: 12px;
+            color: #d5ad61;
+            font-size: 14px;
+        }
+
+        /* نهاية الصفحات */
+        footer {
+            background-color: #191a1e;
+            text-align: center;
+            padding: 22px;
+            color: #aaa;
+            border-top: 1px solid #444;
+            font-size: 13px;
+        }
+
+        /* توافق الموقع مع الهاتف */
+        @media (max-width: 800px) {
+            .topbar {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .car-grid,
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .details,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .car-grid,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 30px;
+            }
+
+            .section {
+                padding: 40px 5%;
+            }
+
+            .login-box {
+                padding: 22px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>معرض السيارات الفاخرة</h1>
-        <p>اختر سيارتك المفضلة</p>
-    </header>
+<header class="topbar">
+    <a onclick="showPage('home')" class="logo">النخبة <span>للسيارات</span></a>
 
     <nav>
-        <a href="#home">الرئيسية</a>
-        <a href="#cars">السيارات</a>
-        <a href="#about">من نحن</a>
-        <a href="#contact">اتصل بنا</a>
+        <a id="nav-home" class="active" onclick="showPage('home')">الرئيسية</a>
+        <a id="nav-cars" onclick="showPage('cars')">السيارات</a>
+        <a id="nav-about" onclick="showPage('about')">من نحن</a>
+        <a id="nav-contact" onclick="showPage('contact')">اتصل بنا</a>
     </nav>
 
-    <section class="welcome" id="home">
-        <h2>مرحباً بكم في معرضنا</h2>
-        <p>اكتشف مجموعة من أفخم السيارات</p>
-    </section>
+    <div class="topbar-actions">
+        <button type="button" class="pick-btn" onclick="document.getElementById('local-images-input').click()">
+            اختيار صور من الجهاز
+        </button>
+        <input type="file" id="local-images-input" accept="image/*" multiple hidden onchange="loadLocalImages(event)">
+        <a onclick="showPage('login')" class="login-link">تسجيل الدخول</a>
+    </div>
+</header>
 
-    <section class="cars" id="cars">
-        <h2>السيارات المتوفرة</h2>
+<!-- الصفحة الرئيسية -->
+<div id="page-home" class="page active">
+    <section class="hero">
+        <div class="hero-text">
+            <h4>مرحباً بكم في معرض النخبة</h4>
+            <h1>اكتشف سيارتك <span>المثالية</span></h1>
+            <p>
+                نقدم لكم أفضل أنواع السيارات الفاخرة والعصرية
+                مع تصاميم مميزة ومواصفات رائعة.
+            </p>
+            <a onclick="showPage('cars')" class="btn">استعرض السيارات</a>
+        </div>
 
-        <input type="text" id="search"
-               placeholder="ابحث عن سيارة..."
-               onkeyup="searchCars()">
-
-        <div class="car-container">
-
-            <div class="car-card">
-                <img src="landcruiser.jpg" alt="لاندكروزر">
-                <h3>تويوتا لاندكروزر</h3>
-                <p>السعر: 75,000 دولار</p>
-                <p>المحرك: 3.5L V6 Twin Turbo</p>
-                <p>ناقل الحركة: أوتوماتيك</p>
-                <p>سنة الصنع: 2024</p>
-                <p>اللون: أبيض</p>
-                <button onclick="showDetails('landcruiser')">
-                    عرض التفاصيل
-                </button>
-            </div>
-
-            <div class="car-card">
-                <img src="lexus.jpg" alt="لكزس">
-                <h3>لكزس LX 600</h3>
-                <p>السعر: 95,000 دولار</p>
-                <p>المحرك: 3.5L V6 Twin Turbo</p>
-                <p>ناقل الحركة: أوتوماتيك</p>
-                <p>سنة الصنع: 2024</p>
-                <p>اللون: أسود</p>
-                <button onclick="showDetails('lexus')">
-                    عرض التفاصيل
-                </button>
-            </div>
-
-            <div class="car-card">
-                <img src="malika.jpg" alt="ملكة">
-                <h3>ملكة</h3>
-                <p>السعر: 40,000 دولار</p>
-                <p>المحرك: 2.0L</p>
-                <p>ناقل الحركة: أوتوماتيك</p>
-                <p>سنة الصنع: 2024</p>
-                <p>اللون: أبيض</p>
-                <button onclick="showDetails('malika')">
-                    عرض التفاصيل
-                </button>
-            </div>
-
+        <div class="hero-image">
+            <img class="img-landcruiser" src="Images/landcruiser.jpg" alt="سيارة المعرض">
         </div>
     </section>
 
-    <section class="about" id="about">
-        <h2>من نحن</h2>
+    <section class="section">
+        <div class="section-title">
+            <h2>السيارات المميزة</h2>
+            <p>تعرف على مجموعة من سياراتنا</p>
+        </div>
+
+        <div class="car-grid">
+            <div class="car-card">
+                <img class="img-landcruiser" src="Images/landcruiser.jpg" alt="لاندكروزر">
+                <h3>تويوتا لاندكروزر</h3>
+                <p>القوة والفخامة والأداء العالي.</p>
+                <a onclick="openDetails('landcruiser')" class="btn">التفاصيل</a>
+            </div>
+
+            <div class="car-card">
+                <img class="img-lexus" src="Images/lexus.jpg" alt="لكزس">
+                <h3>لكزس</h3>
+                <p>الأناقة والراحة والفخامة.</p>
+                <a onclick="openDetails('lexus')" class="btn">التفاصيل</a>
+            </div>
+
+            <div class="car-card">
+                <img class="img-malika" src="Images/malika.jpg" alt="ملكة">
+                <h3>ملكة</h3>
+                <p>تصميم مميز وجذاب.</p>
+                <a onclick="openDetails('malika')" class="btn">التفاصيل</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="callout">
+        <h2>اختر سيارتك المفضلة</h2>
+        <p>اكتشف مجموعتنا المميزة من السيارات.</p>
+        <a onclick="showPage('cars')" class="btn">مشاهدة السيارات</a>
+    </section>
+</div>
+
+<!-- صفحة السيارات -->
+<div id="page-cars" class="page">
+    <section class="section">
+        <div class="section-title">
+            <h1>سيارات المعرض</h1>
+            <p>اختر السيارة التي تناسب ذوقك</p>
+        </div>
+
+        <div class="car-grid">
+            <div class="car-card">
+                <img class="img-landcruiser" src="Images/landcruiser.jpg" alt="لاندكروزر">
+                <h3>تويوتا لاندكروزر</h3>
+                <p>سيارة دفع رباعي تتميز بالقوة والراحة.</p>
+                <p class="price">السعر: حسب الطلب</p>
+                <a onclick="openDetails('landcruiser')" class="btn">عرض التفاصيل</a>
+            </div>
+
+            <div class="car-card">
+                <img class="img-lexus" src="Images/lexus.jpg" alt="لكزس">
+                <h3>لكزس</h3>
+                <p>سيارة فاخرة تتميز بالأناقة والتكنولوجيا.</p>
+                <p class="price">السعر: حسب الطلب</p>
+                <a onclick="openDetails('lexus')" class="btn">عرض التفاصيل</a>
+            </div>
+
+            <div class="car-card">
+                <img class="img-malika" src="Images/malika.jpg" alt="ملكة">
+                <h3>ملكة</h3>
+                <p>سيارة بتصميم جذاب ومظهر مميز.</p>
+                <p class="price">السعر: حسب الطلب</p>
+                <a onclick="openDetails('malika')" class="btn">عرض التفاصيل</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- صفحة تفاصيل السيارة -->
+<div id="page-details" class="page">
+    <section class="section">
+        <div class="section-title">
+            <h1 id="detail-title">تويوتا لاندكروزر</h1>
+            <p>مواصفات وتفاصيل السيارة</p>
+        </div>
+
+        <div class="details">
+            <img id="detail-img" src="Images/landcruiser.jpg" alt="تويوتا لاندكروزر">
+
+            <div class="details-info">
+                <h2>مواصفات السيارة</h2>
+
+                <div class="spec">
+                    <span>الشركة المصنعة</span>
+                    <strong id="spec-brand">تويوتا</strong>
+                </div>
+
+                <div class="spec">
+                    <span>نوع السيارة</span>
+                    <strong id="spec-type">دفع رباعي SUV</strong>
+                </div>
+
+                <div class="spec">
+                    <span>ناقل الحركة</span>
+                    <strong id="spec-gear">أوتوماتيكي</strong>
+                </div>
+
+                <div class="spec">
+                    <span>نوع الوقود</span>
+                    <strong id="spec-fuel">بنزين</strong>
+                </div>
+
+                <div class="spec">
+                    <span>المميزات</span>
+                    <strong id="spec-features">راحة وأمان وقوة</strong>
+                </div>
+
+                <div class="spec">
+                    <span>السعر</span>
+                    <strong id="spec-price">حسب الطلب</strong>
+                </div>
+
+                <a onclick="showPage('contact')" class="btn">استفسر عن السيارة</a>
+            </div>
+        </div>
+
+        <a onclick="showPage('cars')" class="back-link">العودة إلى السيارات</a>
+    </section>
+</div>
+
+<!-- صفحة من نحن -->
+<div id="page-about" class="page">
+    <section class="about-section">
+        <h1>من نحن</h1>
+        <h2>معرض النخبة للسيارات</h2>
+
         <p>
-            معرض السيارات الفاخرة يقدم مجموعة مميزة من السيارات
-            مع عرض المواصفات والأسعار لتسهيل اختيار السيارة المناسبة.
+            معرض النخبة هو معرض متخصص في عرض السيارات
+            الفاخرة والعصرية، ويهدف إلى توفير تجربة مميزة
+            للزبائن من خلال تقديم مجموعة متنوعة من السيارات.
+        </p>
+
+        <p>
+            نسعى إلى تقديم معلومات واضحة عن السيارات
+            ومواصفاتها لمساعدة الزبائن على اختيار السيارة
+            المناسبة لاحتياجاتهم وأذواقهم.
         </p>
     </section>
 
-    <footer id="contact">
-        <h3>اتصل بنا</h3>
-        <p>الهاتف: 07700000000</p>
-        <p>جميع الحقوق محفوظة © 2026</p>
-    </footer>
+    <section class="section">
+        <div class="section-title">
+            <h2>أهدافنا</h2>
+        </div>
 
-    <script>
-        function searchCars() {
-            let input = document.getElementById("search").value.toLowerCase();
-            let cars = document.getElementsByClassName("car-card");
+        <div class="features">
+            <div class="feature">
+                <h3>الجودة</h3>
+                <p>الاهتمام بعرض سيارات مميزة.</p>
+            </div>
 
-            for (let i = 0; i < cars.length; i++) {
-                let name = cars[i].getElementsByTagName("h3")[0]
-                    .innerText.toLowerCase();
+            <div class="feature">
+                <h3>الثقة</h3>
+                <p>توفير معلومات واضحة عن السيارات.</p>
+            </div>
 
-                if (name.includes(input)) {
-                    cars[i].style.display = "block";
-                } else {
-                    cars[i].style.display = "none";
-                }
-            }
+            <div class="feature">
+                <h3>خدمة العملاء</h3>
+                <p>الاهتمام باستفسارات الزبائن.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- صفحة اتصل بنا -->
+<div id="page-contact" class="page">
+    <section class="section">
+        <div class="section-title">
+            <h1>اتصل بنا</h1>
+            <p>نسعد بتواصلكم معنا</p>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-info">
+                <h2>معلومات التواصل</h2>
+
+                <p><strong>الهاتف:</strong> 0000000000</p>
+                <p><strong>البريد الإلكتروني:</strong> info@example.com</p>
+                <p><strong>العنوان:</strong> بغداد - العراق</p>
+            </div>
+
+            <div class="contact-form">
+                <h2>أرسل رسالة</h2>
+
+                <form onsubmit="handleContactSubmit(event)">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="اكتب اسمك" required>
+
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="اكتب بريدك الإلكتروني" required>
+
+                    <label>الرسالة</label>
+                    <textarea rows="5" placeholder="اكتب رسالتك هنا" required></textarea>
+
+                    <button type="submit" class="btn">إرسال الرسالة</button>
+                    <p id="contact-msg" class="notice-msg"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- صفحة تسجيل الدخول -->
+<div id="page-login" class="page login-wrap">
+    <div class="login-container">
+        <div class="login-box">
+            <h1>مرحباً بك</h1>
+            <p>تسجيل الدخول إلى معرض النخبة</p>
+
+            <form onsubmit="handleLoginSubmit(event)">
+                <label>اسم المستخدم</label>
+                <input type="text" placeholder="أدخل اسم المستخدم" required>
+
+                <label>كلمة المرور</label>
+                <input type="password" placeholder="أدخل كلمة المرور" required>
+
+                <button type="submit" class="btn">تسجيل الدخول</button>
+                <p id="login-msg" class="notice-msg"></p>
+            </form>
+
+            <p class="small-note">أهلاً وسهلاً بكم في معرضنا</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>جميع الحقوق محفوظة © 2026 معرض النخبة للسيارات</p>
+</footer>
+
+<script>
+    let currentCarKey = "landcruiser";
+
+    const carsData = {
+        landcruiser: {
+            file: "landcruiser.jpg",
+            src: "Images/landcruiser.jpg",
+            title: "تويوتا لاندكروزر",
+            brand: "تويوتا",
+            type: "دفع رباعي SUV",
+            gear: "أوتوماتيكي",
+            fuel: "بنزين",
+            features: "راحة وأمان وقوة",
+            price: "حسب الطلب"
+        },
+        lexus: {
+            file: "lexus.jpg",
+            src: "Images/lexus.jpg",
+            title: "لكزس",
+            brand: "لكزس",
+            type: "فاخرة",
+            gear: "أوتوماتيكي",
+            fuel: "بنزين",
+            features: "أناقة وراحة وتكنولوجيا",
+            price: "حسب الطلب"
+        },
+        malika: {
+            file: "malika.jpg",
+            src: "Images/malika.jpg",
+            title: "ملكة",
+            brand: "النخبة",
+            type: "عصرية",
+            gear: "أوتوماتيكي",
+            fuel: "بنزين",
+            features: "تصميم مميز ومظهر جذاب",
+            price: "حسب الطلب"
         }
+    };
 
-        function showDetails(car) {
-            if (car === "landcruiser") {
-                alert(
-                    "تويوتا لاندكروزر\n" +
-                    "" +
-                    "المحرك: 3.5L V6 Twin Turbo\n" +
-                    "ناقل الحركة: أوتوماتيك\n" +
-                    "سنة الصنع: 2024\n" +
-                    "اللون: أبيض"
-                );
+    function applyCarImages() {
+        Object.keys(carsData).forEach(key => {
+            const src = carsData[key].src;
+            document.querySelectorAll(".img-" + key).forEach(img => {
+                img.src = src;
+            });
+        });
+        document.getElementById("detail-img").src = carsData[currentCarKey].src;
+    }
+
+    function loadLocalImages(event) {
+        const files = Array.from(event.target.files || []);
+        files.forEach(file => {
+            const name = file.name.toLowerCase();
+            const blobUrl = URL.createObjectURL(file);
+
+            if (name.includes("landcruiser")) {
+                carsData.landcruiser.src = blobUrl;
+            } else if (name.includes("lexus")) {
+                carsData.lexus.src = blobUrl;
+            } else if (name.includes("malika")) {
+                carsData.malika.src = blobUrl;
             }
-            else if (car === "lexus") {
-                alert(
-                    "لكزس LX 600\n" +
-                    "\n" +
-                    "المحرك: 3.5L V6 Twin Turbo\n" +
-                    "ناقل الحركة: أوتوماتيك\n" +
-                    "سنة الصنع: 2024\n" +
-                    "اللون أبيض"
-                );
-            }
-            else if (car === "malika") {
-                alert(
-                    "ملكة\n" +
-                    "" +
-                    "المحرك: 2.0L\n" +
-                    "ناقل الحركة: أوتوماتيك\n" +
-                    "سنة الصنع: 2024\n" +
-                    "اللون: أبيض"
-                );
-            }
-        }
-    </script>
+        });
+        applyCarImages();
+    }
+
+    function showPage(pageName) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById("page-" + pageName).classList.add("active");
+
+        document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+        const activeNav = document.getElementById("nav-" + (pageName === "details" ? "cars" : pageName));
+        if (activeNav) activeNav.classList.add("active");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDetails(carKey) {
+        const car = carsData[carKey];
+        if (!car) return;
+        currentCarKey = carKey;
+
+        document.getElementById("detail-title").textContent = car.title;
+        document.getElementById("detail-img").src = car.src;
+        document.getElementById("detail-img").alt = car.title;
+        document.getElementById("spec-brand").textContent = car.brand;
+        document.getElementById("spec-type").textContent = car.type;
+        document.getElementById("spec-gear").textContent = car.gear;
+        document.getElementById("spec-fuel").textContent = car.fuel;
+        document.getElementById("spec-features").textContent = car.features;
+        document.getElementById("spec-price").textContent = car.price;
+
+        showPage("details");
+    }
+
+    function handleContactSubmit(e) {
+        e.preventDefault();
+        document.getElementById("contact-msg").textContent = "تم استلام رسالتك بنجاح، سنتواصل معك قريباً.";
+        e.target.reset();
+    }
+
+    function handleLoginSubmit(e) {
+        e.preventDefault();
+        document.getElementById("login-msg").textContent = "تم تسجيل الدخول بنجاح، جاري تحويلك للرئيسية...";
+        setTimeout(() => {
+            document.getElementById("login-msg").textContent = "";
+            e.target.reset();
+            showPage("home");
+        }, 900);
+    }
+</script>
+
 </body>
 </html>
